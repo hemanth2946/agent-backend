@@ -1,0 +1,34 @@
+{
+  "name": "starter-backend",
+  "version": "0.1.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/your-repo.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy:test": "wrangler deploy --env test",
+    "deploy:prod": "wrangler deploy --env prod",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "node --test tests/validate.test.js tests/router.test.js tests/auth.test.js tests/items.test.js",
+    "seed": "node --env-file=.dev.vars scripts/seed-items.js",
+    "indexes": "node --env-file=.dev.vars create_indexes.js"
+  },
+  "dependencies": {
+    "aws4fetch": "^1.0.20",
+    "jose": "^5.9.6",
+    "mongodb": "^6.12.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "wrangler": "^3.100.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

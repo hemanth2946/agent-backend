@@ -1,0 +1,36 @@
+# Rename `name` and both env names for every new project.
+# Set secrets with: wrangler secret put MONGO_URI --env test
+
+name = "starter-api"
+main = "cf/index.js"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ── Test environment ───────────────────────────────────────────────────────────
+[env.test]
+name = "starter-api-test"
+
+[env.test.vars]
+ENVIRONMENT = "test"
+
+# Uncomment and add a KV namespace ID to enable KV in test:
+# [[env.test.kv_namespaces]]
+# binding = "KV"
+# id = "your-kv-namespace-id-test"
+
+# ── Production environment ─────────────────────────────────────────────────────
+[env.prod]
+name = "starter-api-prod"
+
+[env.prod.vars]
+ENVIRONMENT = "production"
+
+# Uncomment and add a KV namespace ID to enable KV in prod:
+# [[env.prod.kv_namespaces]]
+# binding = "KV"
+# id = "your-kv-namespace-id-prod"
+
+# Custom domain placeholder — uncomment and fill in for each environment:
+# [[env.prod.routes]]
+# pattern = "api.yourapp.com/*"
+# zone_name = "yourapp.com"

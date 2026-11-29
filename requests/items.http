@@ -1,0 +1,60 @@
+@base = http://localhost:8787
+@token = <paste-jwt-here>
+
+### List public items
+GET {{base}}/web/items
+Accept: application/json
+
+### List with search and pagination
+GET {{base}}/web/items?search=sample&page=1&limit=10
+Accept: application/json
+
+### Get single item by slug
+GET {{base}}/web/items/sample-item-one
+Accept: application/json
+
+###
+# Admin routes — set @token above with a valid HS256 JWT before using.
+###
+
+### Create item (admin)
+POST {{base}}/web/admin/items
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "New Item",
+  "slug": "new-item",
+  "description": "Created via REST client.",
+  "status": "draft",
+  "sort_order": 10
+}
+
+### Update item (admin)
+PATCH {{base}}/web/admin/items/new-item
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "active"
+}
+
+### Delete item (admin)
+DELETE {{base}}/web/admin/items/new-item
+Authorization: Bearer {{token}}
+
+### Sign upload URL (admin)
+POST {{base}}/web/admin/uploads/sign
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "filename": "photo.jpg",
+  "size": 1048576
+}
+
+### Admin route without auth — should return 401
+POST {{base}}/web/admin/items
+Content-Type: application/json
+
+{}
