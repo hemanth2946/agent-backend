@@ -2,7 +2,7 @@
 # For production, set these as Wrangler secrets: wrangler secret put <KEY> --env prod
 
 # MongoDB
-MONGO_URI=mongodb+srv://user:password@cluster.mongodb.net/?retryWrites=true&w=majority
+MONGO_URI=mongodb+srv://hemanthkumar2946_db_user:N6F8WBTq6XNMK4QC@cluster0.ge7s1jo.mongodb.net/
 MONGO_DATABASE=starter
 
 # JWT (HS256). Generate with: node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"

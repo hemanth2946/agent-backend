@@ -4,7 +4,7 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-org/your-repo.git"
+    "url": "https://github.com/hemanth2946/starter-backend.git"
   },
   "type": "module",
   "scripts": {
@@ -23,10 +23,10 @@
     "mongodb": "^6.12.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20241205.0",
+    "@cloudflare/workers-types": "^5.0.0",
     "eslint": "^9.17.0",
     "prettier": "^3.4.2",
-    "wrangler": "^3.100.0"
+    "wrangler": "^4.0.0"
   },
   "engines": {
     "node": ">=20"
