@@ -6,7 +6,12 @@ let _client = null;
 
 export async function getMongoClient(env) {
   if (_client) return _client;
-  _client = new MongoClient(env.MONGO_URI, { maxPoolSize: 1 });
+  _client = new MongoClient(env.MONGO_URI, {
+    maxPoolSize: 1,
+    serverMonitoringMode: 'poll',
+    serverSelectionTimeoutMS: 5000,
+    connectTimeoutMS: 10000,
+  });
   await _client.connect();
   return _client;
 }
