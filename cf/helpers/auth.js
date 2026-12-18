@@ -5,6 +5,7 @@ import { errResp } from './response.js';
 // This module handles only verification. The login/signup handlers will live in cf/routes/auth.js.
 
 export async function requireAuth(request, env) {
+  if (!env.JWT_SECRET) return { payload: null, err: errResp('Authentication unavailable', 503) };
   const auth = request.headers.get('Authorization') ?? '';
   if (!auth.startsWith('Bearer ')) {
     return { payload: null, err: errResp('Authentication required', 401, 'UNAUTHENTICATED') };
