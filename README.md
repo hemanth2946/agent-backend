@@ -1,4 +1,4 @@
-# Starter Backend
+# Agency Backend
 
 A product-agnostic Cloudflare Workers API starter kit: MongoDB as the database, R2 for file
 storage, KV for caching/token storage, `jose` for JWT verification, Mailtrap for transactional
@@ -82,8 +82,8 @@ All variables are set in `.dev.vars` for local development. For deployed environ
 | `ALLOWED_ORIGINS` | ✓ | `http://localhost:3000` | Comma-separated CORS origins |
 | `FRONTEND_URL` | ✓ | `http://localhost:3000` | Used in email link templates |
 | `MAILTRAP_API_TOKEN` | — | `…` | Mailtrap send API token |
-| `MAILTRAP_FROM_EMAIL` | — | `noreply@example.com` | From address for transactional email |
-| `MAILTRAP_FROM_NAME` | — | `Starter App` | Display name for email from field |
+| `MAILTRAP_FROM_EMAIL` | — | `agency@example.com` | From address for transactional email |
+| `MAILTRAP_FROM_NAME` | — | `[AGENCY NAME]` | Display name for email from field |
 | `SENTRY_DSN` | — | `https://…@sentry.io/…` | Sentry DSN; leave blank to disable |
 | `ENVIRONMENT` | auto | `development` | Set by wrangler per environment |
 
@@ -355,8 +355,8 @@ Test files:
 separate named scripts so they never share state.
 
 ```bash
-npm run deploy:test   # → starter-api-test  (rename in wrangler.toml)
-npm run deploy:prod   # → starter-api-prod
+npm run deploy:test   # → agency-api-test  (rename in wrangler.toml)
+npm run deploy:prod   # → agency-api-prod
 ```
 
 ### Secrets
@@ -438,7 +438,7 @@ in logs and foreign keys.
 
 ## Related repo
 
-**starter-frontend** — [link placeholder]
+**starter-frontend** — [Agency frontend](https://github.com/hemanth2946/agent-frontend)
 
 The frontend is built to consume this API. The API contract in this README is the source of
 truth; both repos must stay in sync. If you change a route shape, update the contract here

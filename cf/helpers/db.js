@@ -17,5 +17,5 @@ export async function getMongoClient(env) {
 }
 
 export function getDb(client, env) {
-  return client.db(env.MONGO_DATABASE || 'starter');
+  return client.db(env.MONGO_DATABASE || 'agency');
 }

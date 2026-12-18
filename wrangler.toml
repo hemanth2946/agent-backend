@@ -1,14 +1,14 @@
 # Rename `name` and both env names for every new project.
 # Set secrets with: wrangler secret put MONGO_URI --env test
 
-name = "starter-api"
+name = "agency-api"
 main = "cf/index.js"
 compatibility_date = "2024-11-01"
 compatibility_flags = ["nodejs_compat", "no_handle_cross_request_promise_resolution"]
 
 # ── Test environment ───────────────────────────────────────────────────────────
 [env.test]
-name = "starter-api-test"
+name = "agency-api-test"
 
 [env.test.vars]
 ENVIRONMENT = "test"
@@ -20,7 +20,7 @@ ENVIRONMENT = "test"
 
 # ── Production environment ─────────────────────────────────────────────────────
 [env.prod]
-name = "starter-api-prod"
+name = "agency-api-prod"
 
 [env.prod.vars]
 ENVIRONMENT = "production"

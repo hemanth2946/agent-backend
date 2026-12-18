@@ -1,10 +1,10 @@
 {
-  "name": "starter-backend",
+  "name": "agency-backend",
   "version": "0.1.0",
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/hemanth2946/starter-backend.git"
+    "url": "https://github.com/hemanth2946/agent-backend.git"
   },
   "type": "module",
   "scripts": {
@@ -13,9 +13,11 @@
     "deploy:prod": "wrangler deploy --env prod",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "node --test tests/validate.test.js tests/router.test.js tests/auth.test.js tests/items.test.js",
-    "seed": "node --env-file=.dev.vars scripts/seed-items.js",
-    "indexes": "node --env-file=.dev.vars create_indexes.js"
+    "test": "node --test",
+    "seed": "node --env-file=.dev.vars scripts/seed-all.js",
+    "indexes": "node --env-file=.dev.vars create_indexes.js",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "admin:token": "node --env-file=.dev.vars scripts/admin-token.js"
   },
   "dependencies": {
     "aws4fetch": "^1.0.20",

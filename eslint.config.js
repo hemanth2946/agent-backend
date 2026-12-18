@@ -1,7 +1,7 @@
 export default [
   {
     files: ['**/*.js'],
-    ignores: ['node_modules/**', '.wrangler/**'],
+    ignores: ['node_modules/**', '.wrangler/**', 'dist/**'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
@@ -25,6 +25,6 @@ export default [
     },
   },
   {
-    ignores: ['node_modules/**', '.wrangler/**'],
+    ignores: ['node_modules/**', '.wrangler/**', 'dist/**'],
   },
 ];

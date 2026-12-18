@@ -13,8 +13,8 @@ export async function sendEmail({ to, subject, html, text }, env) {
     },
     body: JSON.stringify({
       from: {
-        email: env.MAILTRAP_FROM_EMAIL ?? 'noreply@example.com',
-        name: env.MAILTRAP_FROM_NAME ?? 'Starter App',
+        email: env.MAILTRAP_FROM_EMAIL ?? 'agency@example.com',
+        name: env.MAILTRAP_FROM_NAME ?? '[AGENCY NAME]',
       },
       to: toList,
       subject,
