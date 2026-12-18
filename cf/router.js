@@ -9,6 +9,9 @@ import {
 } from './routes/items.js';
 import { handleSignUpload } from './routes/uploads.js';
 
+import { registerCollections } from './routes/collections.js';
+import { handleSubmitLead } from './routes/leads.js';
+
 export const router = new Router();
 
 // ── Public ─────────────────────────────────────────────────────────────────────
@@ -25,3 +28,6 @@ router.delete('/web/admin/items/:slug', handleDeleteItem);
 router.post('/web/admin/uploads/sign', handleSignUpload);
 
 // TODO(auth): Register login / signup / OTP routes here once cf/routes/auth.js exists.
+
+registerCollections(router);
+router.post('/web/leads', handleSubmitLead);
