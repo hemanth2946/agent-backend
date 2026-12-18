@@ -2,8 +2,8 @@
 # For production, set these as Wrangler secrets: wrangler secret put <KEY> --env prod
 
 # MongoDB
-MONGO_URI=mongodb+srv://hemanthkumar2946_db_user:N6F8WBTq6XNMK4QC@cluster0.ge7s1jo.mongodb.net/
-MONGO_DATABASE=starter
+MONGO_URI=mongodb+srv://your-db-user:your-db-password@your-cluster.mongodb.net/
+MONGO_DATABASE=agency
 
 # JWT (HS256). Generate with: node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
 JWT_SECRET=change-me-to-a-random-64-char-hex-string
@@ -23,11 +23,14 @@ FRONTEND_URL=http://localhost:3000
 
 # Mailtrap (transactional email)
 MAILTRAP_API_TOKEN=your-mailtrap-api-token
-MAILTRAP_FROM_EMAIL=noreply@example.com
-MAILTRAP_FROM_NAME=Starter App
+MAILTRAP_FROM_EMAIL=agency@example.com
+MAILTRAP_FROM_NAME=[AGENCY NAME]
 
 # Sentry (optional — leave blank to disable)
 SENTRY_DSN=
 
 # Set automatically by wrangler per environment
 ENVIRONMENT=development
+
+# DRAFT: Configure a verified Mailtrap sender and a lead inbox.
+LEAD_ALERT_EMAIL=
